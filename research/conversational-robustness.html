@@ -225,6 +225,7 @@
         <div class="paper-links">
             <a href="https://aclanthology.org/2026.findings-emnlp.1380/">ACL Anthology</a>
             <a href="https://aclanthology.org/2026.findings-emnlp.1380.pdf">PDF</a>
+            <a href="../amendmentbench/index.html">AmendmentBench: Food Orders</a>
         </div>
     </div>
 
@@ -238,7 +239,7 @@
     <p>Given the task's deliberate simplicity—small fixed menu, a single standard order, with a single unambiguous amendment—these results illustrate the challenge of robustly performing the pragmatic inferences that real-world conversational interaction demands.</p>
 
     <h2>The Problem</h2>
-    <p>When users modify orders in conversation ("Actually, make that a large" or "Can I swap the fries for onion rings?"), they rely on implicit context and pragmatic inference. Even though this seems trivial for humans, LLMs struggle with specific combinations of amendment types and implicit references—especially when the user leaves components underspecified or requires pragmatic reasoning to resolve what's being changed.</p>
+    <p>A customer orders a cheeseburger, large fries, and a large Coca-Cola, then says, “Wait, I’ll have a Sprite instead.” The customer leaves the target item and the new item’s size implicit. The model must infer that the Sprite replaces the Coca-Cola, the only drink in the order, and inherits its size.</p>
 
     <h2>Key Findings</h2>
     <div class="key-findings">

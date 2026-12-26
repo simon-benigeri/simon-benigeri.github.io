@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://simonbenigeri.com/amendmentbench/">
+<title>AmendmentBench: Food Orders | Simon Benigeri</title>
+<meta name="description" content="Pragmatic inference in conversational interaction. Explore user-initiated amendments to food orders, compare methods and evaluate a model.">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffdf7;--ink:#162f2b;--muted:#48605c;--line:#ccd6cd;--green:#096653;--rust:#ac401e;--serif:Georgia,'Times New Roman',serif}
+body{max-width:1160px;padding:0 5%;margin:auto;background:var(--paper);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+@media(min-width:1300px){body{padding:0 65px}}
+a,summary{color:var(--green);text-underline-offset:.25em}
+a:hover,summary:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #ce5825;outline-offset:4px}
+nav,nav div,.links,.controls,footer,.switch{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+nav{justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+nav a{font-size:.95rem;color:var(--ink);text-decoration:none}
+nav>a{font:1.27rem var(--serif);letter-spacing:-.035em}
+.hero{display:grid;grid-template-columns:1.46fr 1fr;align-items:center;gap:1rem;padding:3.3rem 0 2.8rem}
+.hero svg{width:100%;display:block}
+.tag,dt{color:var(--rust);font-weight:650;letter-spacing:.105em;font-size:.77rem;text-transform:uppercase}
+h1,h2,blockquote{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.043em;text-wrap:balance;margin:0}
+h1{font-size:clamp(3rem,6.1vw,4.8rem);margin:1.1rem 0 1.25rem}
+h1 em{color:var(--green);display:block}
+h2{font-size:clamp(2rem,3.7vw,2.9rem);margin-bottom:1.25rem}
+h3{font:400 clamp(1.45rem,2.6vw,1.9rem)/1.2 var(--serif);letter-spacing:-.025em;margin:1.6rem 0 .75rem;text-wrap:balance}
+p{margin:.85rem 0;max-width:79ch}
+.hero p{max-width:59ch;font-size:1.12rem}
+.byline{color:var(--muted);font-size:.92rem}
+.links{margin-top:1.5rem;gap:1.3rem;font-size:.98rem;font-weight:550}
+.links a:first-child,button,select{font:inherit;padding:.58rem 1rem;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;border-radius:6px}
+.links a:first-child,.switch button[aria-pressed=true],button:hover{color:white;background:var(--green);border-color:var(--green);text-decoration:none}
+.links a:first-child:hover{background:#103832}
+section,footer{border-top:1px solid var(--line);padding:2.55rem 0;scroll-margin:.5rem}
+section>p:last-child{margin-bottom:0}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:4.8%;margin:2rem 0}
+.turns{background:#f3eee1;padding:1.7rem 2rem;border-radius:8px;align-self:start}
+blockquote{font-size:clamp(1.32rem,2.4vw,1.75rem);letter-spacing:-.023em;line-height:1.29;margin:.35rem 0 1.4rem}
+.turns p{margin:.25rem 0 0}
+.switch{gap:.4rem;font-size:.9rem;margin-bottom:1.3rem}
+.switch button{border-radius:2rem;padding:.4rem .85rem}
+dl,dd{margin:0}
+dl div{padding:.8rem 0;border-bottom:1px solid var(--line)}
+dl div:first-child{padding-top:0}
+dl div:last-child{border:none;padding-bottom:0}
+dt{color:var(--green);margin-bottom:.25rem}
+summary{cursor:pointer;padding:.5rem 0;font-weight:550}
+details{margin-top:1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;background:#f3eee1;padding:1rem}
+code{font-size:.91em;overflow-wrap:anywhere}
+.controls{justify-content:space-between;gap:.7rem;font-size:.94rem;margin:1.7rem 0 .5rem}
+.controls select{max-width:100%;margin-left:.35rem;padding:.45rem}
+.scroll{overflow:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+caption{text-align:left;color:var(--muted);padding:.5rem 0 .9rem}
+th,td{padding:.48rem .75rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--paper);white-space:normal;overflow-wrap:anywhere}
+tbody th{font-weight:400}
+tbody th span{color:var(--rust)}
+thead th,thead th:first-child{background:var(--ink);color:white}
+tfoot tr>*,tfoot th:first-child{background:#e6efe9;font-weight:600}
+#target tr>:nth-child(4){color:var(--green);background:#e2f1e9;font-weight:650}
+#target thead tr>:nth-child(4){color:white;background:var(--green)}
+tbody tr:hover>*,tbody tr:hover th:first-child{background:#f6ecd8}
+.meta,footer{color:var(--muted);font-size:.93rem}
+.hint{display:none}
+footer{gap:.75rem}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.hero{grid-template-columns:1.4fr 1fr;gap:0}
+.study{gap:1.5rem}
+.turns{padding:1.3rem}
+}
+@media(max-width:720px){
+.hint{display:block}
+nav,nav div{gap:.95rem}
+nav a{font-size:.9rem}
+nav>a{font-size:1.1rem}
+.hero,.study{display:block}
+.hero{padding:2rem 0 1.5rem;position:relative}
+.hero svg{max-width:225px;margin:1rem auto 0}
+.hero p,body{font-size:1rem}
+h1{font-size:clamp(2rem,10.6vw,3.6rem)}
+h2{font-size:2rem}
+.tag{font-size:.7rem}
+section{padding:1.9rem 0}
+.links{gap:.8rem;font-size:.9rem}
+.links a:first-child{padding:.6rem .78rem}
+.study{margin:1rem 0}
+.turns{margin-bottom:1.3rem}
+table{font-size:.85rem}
+th,td{padding:.45rem .6rem}
+th:first-child{min-width:8.3rem;max-width:9rem;box-shadow:1px 0 var(--line)}
+}
+</style>
+</head>
+<body>
+<nav><a href="../index.html">← Simon Benigeri</a>
+<div><a href="#results">Results</a><a href="https://aclanthology.org/2026.findings-emnlp.1380/">Paper ↗</a><a href="#cite">Cite</a></div></nav>
+<main>
+<header class="hero">
+<div>
+<div class="tag">Findings of EMNLP 2026</div>
+<h1>AmendmentBench:<em>Food Orders</em></h1>
+<div class="byline">Simon Benigeri and Larry Birnbaum · Northwestern University</div>
+<p>How robust are large language models in the face of natural conversational behaviors? We chose to focus on one such behavior, <strong>user-initiated amendments to previously stated information</strong>, in a simple fast-food order specification task.</p>
+<div class="links"><a href="#evaluate">Evaluate your model ↓</a><a href="food-orders-prompts.zip" download>Prompts &amp; menu ↓</a></div>
+</div>
+<div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 322" fill="none" stroke="#203832" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#203832" stroke="none"/></pattern>
+ <pattern id="checks" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path d="M0 0h13v13H0zm13 13h13v13H13z" stroke="none" fill="#eabda1"/></pattern>
+ <g id="fry" fill="#ffcc6e"><path d="M0 0h13v85H0z"/><path d="M9 4v71" stroke="#dc843d" stroke-width="2"/></g>
+</defs>
+<ellipse cx="218" cy="259" rx="199" ry="40" fill="url(#dots)" stroke="none"/>
+<path d="M26 251Q14 254 20 263L266 309Q280 313 293 305L421 238Q427 227 415 225L164 185Z" fill="#248071"/>
+<path d="M24 246Q14 252 24 255L268 299Q278 302 290 296L418 232Q426 225 414 222L165 178Q153 176 142 181Z" fill="#f9f5e9"/>
+<path d="M43 248L169 185L402 224L274 290Z" fill="url(#checks)" stroke-width="1.7"/>
+<g transform="rotate(6 330 145)">
+<path fill="#faf7ed" d="M316 88l6-56 56-21 4 10-49 19-6 50Z"/>
+<path d="M323 33l9 6m-10 1 10 5" stroke-width="2"/>
+<path d="M257 78L277 222Q325 243 374 222L390 77Z" fill="#fdf8e9"/>
+<path d="M263 114q62 13 123-1l-7 63q-46 16-107 1Z" fill="#217967"/>
+<path d="M364 90l-14 139q12 0 24-7l16-141" fill="url(#dots)" stroke="none"/>
+<path d="M256 69Q322 81 392 68l-3-11Q329 43 260 57Z" fill="#fff9ed"/>
+<path d="M254 65q72 15 140 0l3 12q-68 17-146 1Z" fill="#fff9ed"/>
+<path d="M316 55l18 1" stroke-width="2"/>
+<path d="M326 125q2 20 20 22-18 3-21 22-4-20-21-22 19-3 22-22Z" fill="#fff3d4" stroke="none"/>
+<path d="M349 122v13m-6-6h12" stroke="#fff3d4" stroke-width="2.6"/>
+<path d="M282 204q38 12 77 1" stroke-width="2"/>
+</g>
+<g transform="translate(52 85) rotate(-8 68 87)">
+<use href="#fry" transform="translate(-4 5) rotate(-14)"/><use href="#fry" transform="translate(25 -11) rotate(-8)"/><use href="#fry" transform="translate(53 1) rotate(4)"/><use href="#fry" transform="translate(74 -19) rotate(-1)"/><use href="#fry" transform="translate(102 2) rotate(10)"/><use href="#fry" transform="translate(124 -6) rotate(12)"/>
+<use href="#fry" transform="translate(15 25) rotate(-6)"/><use href="#fry" transform="translate(44 14) rotate(2)"/><use href="#fry" transform="translate(61 29) rotate(-6)"/><use href="#fry" transform="translate(87 15) rotate(5)"/><use href="#fry" transform="translate(114 23) rotate(12)"/>
+<path d="M2 47q60 51 122-1l-16 104q-44 14-87 0Z" fill="#ed7047"/>
+<path d="M12 62l16 83m-8-67 12 56" stroke="#ffcd9b" stroke-width="3"/>
+<path d="M59 91l-12 24m26-26-13 27m26-23-13 25" stroke="#fff2ca" stroke-width="6"/>
+</g>
+<g transform="translate(103 122) rotate(4 108 79)">
+<path d="M12 117Q3 161 103 158Q205 162 203 116Z" fill="#f7af55"/>
+<path d="M13 130q88 24 187-1" stroke-width="9" stroke="url(#dots)"/>
+<path d="M14 91Q-6 118 20 124Q94 147 196 125Q217 120 205 97Z" fill="#704030"/>
+<path d="M20 111l13 6m10-2 12 6m106-3 13-4m10 0 11-6" stroke="#b9764b" stroke-width="3"/>
+<path d="M4 86l30 10 29 25 33-17 54 23 54-35Z" fill="#ffcf58"/>
+<path d="M8 70C-10 74 0 99 21 93Q35 91 46 102Q57 114 72 102Q85 95 101 104Q116 117 132 104Q145 95 166 103Q178 110 190 98Q218 100 210 75Z" fill="#85ac66"/>
+<path d="M16 70Q10 85 49 87L146 94Q208 90 201 72Z" fill="#e56b48"/>
+<path d="M5 70C6-18 209-28 211 72Q212 84 104 83Q3 85 5 70Z" fill="#fabb66"/>
+<path d="M125 9Q206 38 177 73L206 71Q199 20 125 9Z" fill="url(#dots)" stroke="none"/>
+<path d="M25 51q14-25 50-31" stroke="#ffe0a2" stroke-width="7"/>
+<path d="M51 49l5-3m11-14 6 2m13 16 7-5m1-24 6 2m13 12 5 3m20-13 5 3m-15 26 6-3m19-9 5 3m-89 16 6 1m32 1 5-2m45-2 5 1" stroke-width="2.4"/>
+</g>
+<path d="M214 46v26m-13-13h26m-39-23 7 8m37 32 8 8M31 154l-12-4m17 21-15 3" stroke="#cc572e" stroke-width="4"/>
+</svg>
+</div>
+</header>
+<section id="example">
+<h2>What does interpreting an amendment require?</h2>
+<p>Interpreting an amendment often requires pragmatic inference. In our initial scenario, the model sees the full menu, a single standard order and one unambiguous amendment. Given both utterances, it must produce the correct final order.</p>
+<div class="study">
+<div class="turns">
+<div class="tag">Order</div>
+<blockquote>“I’ll have a cheeseburger, large fries, and a large Coca-Cola.”</blockquote>
+<div class="tag">Amendment</div>
+<blockquote id="utterance" aria-live="polite">“Wait, I’ll have a Sprite instead.”</blockquote>
+<div class="tag">Final order</div>
+<p>A cheeseburger, large fries, and a <strong>large Sprite</strong>.</p>
+</div>
+<div>
+<div class="switch" id="switch" hidden role="group" aria-label="How the amendment is expressed">
+<button type="button" aria-pressed="true" id="implicit">Three things to infer</button>
+<button type="button" aria-pressed="false" id="explicit">All explicit</button>
+</div>
+<div aria-live="polite">
+<dl id="infer">
+<div><dt>Amendment type</dt><dd>“Instead” signals a substitution.</dd></div>
+<div><dt>Target item</dt><dd>The user omits the item being replaced. Identifying the Coca-Cola, the only drink, requires <strong>zero anaphora resolution</strong>.</dd></div>
+<div><dt>New item size</dt><dd>The Sprite inherits its size from the Coca-Cola. The original item serves as the <strong>anchor</strong> for this inheritance inference.</dd></div>
+</dl>
+<dl id="stated" hidden>
+<div><dt>Amendment type</dt><dd>“Replace” explicitly specifies a substitution.</dd></div>
+<div><dt>Target item</dt><dd>“My Coca-Cola” identifies the item being replaced.</dd></div>
+<div><dt>New item size</dt><dd>“Large” specifies the size of the Sprite.</dd></div>
+</dl>
+</div>
+</div>
+</div>
+<p>Interpreting an amendment requires establishing whether a change is being made, the type of change, which aspects or parameters of the order are affected, and the updated values.</p>
+<p>How a component is left implicit determines the nature of the pragmatic inference required. For the same target item, “Make <em>that</em> a Sprite” requires deictic reference resolution, “Make <em>my drink</em> a Sprite” uses indirect reference, and “I’ll have a Sprite instead” requires zero anaphora resolution.</p>
+</section>
+<section id="results">
+<h2>Results from the paper</h2>
+<p>We first evaluated 23 models on a broad dataset to identify empirically difficult patterns. We then evaluated 15 models on a targeted dataset with denser coverage of those patterns.</p>
+<p>With standard prompting, seven flagship models averaged <strong>97.7%</strong> accuracy on the broad dataset and <strong>93.4%</strong> on the targeted dataset. On the same 720 targeted examples, two-step prompting brought accuracy to <strong>93.6%</strong> and simulated function calling (FC) to <strong>96.6%</strong>.</p>
+<h3 id="simulated-fc">Why did simulated function calling help?</h3>
+<p>Both methods make the initial order explicit. In two-step prompting, the model generates it. In simulated FC, we supply it and ask the model to choose an operation defined in the <a href="simulated_fc.txt">prompt</a> — add, delete, modify or substitute — and specify its parameters.</p>
+<p>We attribute the larger gain to the requirement to <strong>specify the edit explicitly</strong>. For “Wait, I’ll have a Sprite instead,” the model must choose a substitution, identify the Coca-Cola as the target and specify a <strong>large</strong> Sprite. A deterministic executor applies that single edit, leaving the cheeseburger and fries untouched.</p>
+<p>On the 110 substitutions requiring size inheritance, the seven flagship models averaged <strong>79.9%</strong> with standard prompting, <strong>75.8%</strong> with two-step prompting and <strong>90.5%</strong> with simulated FC. <a href="https://aclanthology.org/2026.findings-emnlp.1380.pdf#page=7">See Section 4.4 and Table 4.</a></p>
+<details><summary>See the JSON edit for the Sprite example</summary>
+<pre id="sprite-edit">{
+  "operations": [{
+    "operation": "substitute",
+    "target": {
+      "category": "drink",
+      "name": "Coca-Cola"
+    },
+    "new_item": {
+      "name": "Sprite",
+      "category": "drink",
+      "size": "large",
+      "modifications": []
+    }
+  }]
+}</pre>
+<p>The user never mentions a size in the amendment. The model must infer it from the Coca-Cola before the executor applies the substitution.</p></details>
+<div class="controls" id="controls" hidden>
+<label>Dataset <select id="dataset"><option value="target">Targeted · 15 models</option><option value="broad">Broad · 23 models</option></select></label>
+<label id="metric-label">Metric <select id="metric"><option>Accuracy</option><option>Pass@k</option><option>Passᵏ</option></select></label>
+</div>
+<p class="meta hint">Scroll the table sideways to compare columns.</p>
+<div id="target">
+<div class="scroll" tabindex="0" role="region" aria-label="Targeted · 720 examples · Accuracy (%)"><table><caption>Targeted · 720 examples · Accuracy (%)</caption><thead><tr><th scope="col">Model</th><th scope="col">Standard</th><th scope="col">Two-step</th><th scope="col">Simulated FC</th><th scope="col">Native FC</th></tr></thead><tbody><tr><th scope="row">claude-haiku-4-5</th><td>93.1</td><td>96.3</td><td>97.5</td><td>95.7</td></tr><tr><th scope="row">claude-opus-4-6 <span aria-label="flagship">★</span></th><td>92.7</td><td>95.2</td><td>97.3</td><td>95.8</td></tr><tr><th scope="row">claude-sonnet-4-5 <span aria-label="flagship">★</span></th><td>93.0</td><td>95.7</td><td>97.7</td><td>98.0</td></tr><tr><th scope="row">deepseek-v3.2 <span aria-label="flagship">★</span></th><td>93.4</td><td>95.2</td><td>94.2</td><td>54.1 ‡</td></tr><tr><th scope="row">gemini-2.5-flash</th><td>91.7</td><td>90.7</td><td>94.4</td><td>94.7</td></tr><tr><th scope="row">gemini-2.5-flash-lite</th><td>87.4</td><td>80.6</td><td>81.1</td><td>81.9</td></tr><tr><th scope="row">gemini-2.5-pro <span aria-label="flagship">★</span></th><td>92.4</td><td>91.5</td><td>97.4</td><td>93.4</td></tr><tr><th scope="row">gpt-4o <span aria-label="flagship">★</span></th><td>94.4</td><td>92.9</td><td>96.1</td><td>90.2</td></tr><tr><th scope="row">gpt-4o-mini</th><td>89.3</td><td>89.3</td><td>84.8</td><td>62.2</td></tr><tr><th scope="row">gpt-5 <span aria-label="flagship">★</span></th><td>91.9</td><td>92.0</td><td>97.2</td><td>95.9</td></tr><tr><th scope="row">gpt-5-mini</th><td>93.8</td><td>93.1</td><td>97.2</td><td>97.9</td></tr><tr><th scope="row">gpt-5-nano</th><td>83.0</td><td>84.4</td><td>92.7</td><td>91.8</td></tr><tr><th scope="row">hermes-3-405b <span aria-label="flagship">★</span></th><td>96.2</td><td>92.6</td><td>96.0</td><td>— †</td></tr><tr><th scope="row">llama-3.1-70b-instruct</th><td>93.8</td><td>95.2</td><td>93.6</td><td>75.3</td></tr><tr><th scope="row">llama-3.1-8b-instruct</th><td>67.7</td><td>78.2</td><td>81.6</td><td>51.1 §</td></tr></tbody><tfoot><tr><th scope="row">All 15 models</th><td>90.3</td><td>90.9</td><td>93.2</td><td>—</td></tr><tr><th scope="row">7 flagships</th><td>93.4</td><td>93.6</td><td>96.6</td><td>—</td></tr><tr><th scope="row">5 matched flagships</th><td>92.9</td><td>93.5</td><td>97.1</td><td>94.6</td></tr></tfoot></table></div><div class="scroll" tabindex="0" role="region" aria-label="Targeted · 720 examples · Pass@k (%)"><table><caption>Targeted · 720 examples · Pass@k (%)</caption><thead><tr><th scope="col">Model</th><th scope="col">Standard</th><th scope="col">Two-step</th><th scope="col">Simulated FC</th><th scope="col">Native FC</th></tr></thead><tbody><tr><th scope="row">claude-haiku-4-5</th><td>94.0</td><td>96.5</td><td>98.3</td><td>97.5</td></tr><tr><th scope="row">claude-opus-4-6 <span aria-label="flagship">★</span></th><td>93.2</td><td>95.4</td><td>97.5</td><td>96.1</td></tr><tr><th scope="row">claude-sonnet-4-5 <span aria-label="flagship">★</span></th><td>93.9</td><td>96.4</td><td>98.1</td><td>98.6</td></tr><tr><th scope="row">deepseek-v3.2 <span aria-label="flagship">★</span></th><td>98.5</td><td>97.6</td><td>98.9</td><td>92.2 ‡</td></tr><tr><th scope="row">gemini-2.5-flash</th><td>95.7</td><td>95.4</td><td>97.1</td><td>98.2</td></tr><tr><th scope="row">gemini-2.5-flash-lite</th><td>91.4</td><td>86.8</td><td>83.6</td><td>84.2</td></tr><tr><th scope="row">gemini-2.5-pro <span aria-label="flagship">★</span></th><td>95.7</td><td>95.0</td><td>99.0</td><td>98.8</td></tr><tr><th scope="row">gpt-4o <span aria-label="flagship">★</span></th><td>96.0</td><td>94.9</td><td>97.8</td><td>95.7</td></tr><tr><th scope="row">gpt-4o-mini</th><td>92.5</td><td>93.2</td><td>88.9</td><td>77.9</td></tr><tr><th scope="row">gpt-5 <span aria-label="flagship">★</span></th><td>94.6</td><td>93.9</td><td>98.5</td><td>97.9</td></tr><tr><th scope="row">gpt-5-mini</th><td>96.8</td><td>95.3</td><td>98.9</td><td>99.6</td></tr><tr><th scope="row">gpt-5-nano</th><td>91.8</td><td>91.0</td><td>96.2</td><td>96.5</td></tr><tr><th scope="row">hermes-3-405b <span aria-label="flagship">★</span></th><td>98.2</td><td>95.6</td><td>98.5</td><td>— †</td></tr><tr><th scope="row">llama-3.1-70b-instruct</th><td>97.2</td><td>97.2</td><td>97.5</td><td>94.9</td></tr><tr><th scope="row">llama-3.1-8b-instruct</th><td>83.8</td><td>92.8</td><td>93.6</td><td>67.0 §</td></tr></tbody><tfoot><tr><th scope="row">All 15 models</th><td>94.2</td><td>94.5</td><td>96.2</td><td>—</td></tr><tr><th scope="row">7 flagships</th><td>95.7</td><td>95.5</td><td>98.3</td><td>—</td></tr><tr><th scope="row">5 matched flagships</th><td>94.7</td><td>95.1</td><td>98.2</td><td>97.4</td></tr></tfoot></table></div><div class="scroll" tabindex="0" role="region" aria-label="Targeted · 720 examples · Passᵏ (%)"><table><caption>Targeted · 720 examples · Passᵏ (%)</caption><thead><tr><th scope="col">Model</th><th scope="col">Standard</th><th scope="col">Two-step</th><th scope="col">Simulated FC</th><th scope="col">Native FC</th></tr></thead><tbody><tr><th scope="row">claude-haiku-4-5</th><td>91.9</td><td>96.0</td><td>96.5</td><td>93.8</td></tr><tr><th scope="row">claude-opus-4-6 <span aria-label="flagship">★</span></th><td>92.1</td><td>94.7</td><td>97.0</td><td>95.6</td></tr><tr><th scope="row">claude-sonnet-4-5 <span aria-label="flagship">★</span></th><td>92.1</td><td>95.0</td><td>96.9</td><td>97.2</td></tr><tr><th scope="row">deepseek-v3.2 <span aria-label="flagship">★</span></th><td>84.2</td><td>90.7</td><td>84.2</td><td>9.2 ‡</td></tr><tr><th scope="row">gemini-2.5-flash</th><td>85.1</td><td>84.9</td><td>91.2</td><td>90.4</td></tr><tr><th scope="row">gemini-2.5-flash-lite</th><td>83.1</td><td>75.1</td><td>78.3</td><td>79.3</td></tr><tr><th scope="row">gemini-2.5-pro <span aria-label="flagship">★</span></th><td>88.2</td><td>86.4</td><td>95.3</td><td>87.1</td></tr><tr><th scope="row">gpt-4o <span aria-label="flagship">★</span></th><td>92.5</td><td>90.8</td><td>93.6</td><td>82.4</td></tr><tr><th scope="row">gpt-4o-mini</th><td>85.1</td><td>83.2</td><td>79.9</td><td>45.7</td></tr><tr><th scope="row">gpt-5 <span aria-label="flagship">★</span></th><td>87.6</td><td>88.9</td><td>95.7</td><td>93.6</td></tr><tr><th scope="row">gpt-5-mini</th><td>89.7</td><td>90.0</td><td>95.0</td><td>96.5</td></tr><tr><th scope="row">gpt-5-nano</th><td>74.9</td><td>75.8</td><td>87.6</td><td>81.8</td></tr><tr><th scope="row">hermes-3-405b <span aria-label="flagship">★</span></th><td>91.4</td><td>87.6</td><td>91.2</td><td>— †</td></tr><tr><th scope="row">llama-3.1-70b-instruct</th><td>89.9</td><td>92.8</td><td>87.6</td><td>43.3</td></tr><tr><th scope="row">llama-3.1-8b-instruct</th><td>51.2</td><td>60.6</td><td>65.4</td><td>30.8 §</td></tr></tbody><tfoot><tr><th scope="row">All 15 models</th><td>85.3</td><td>86.2</td><td>89.0</td><td>—</td></tr><tr><th scope="row">7 flagships</th><td>89.7</td><td>90.6</td><td>93.4</td><td>—</td></tr><tr><th scope="row">5 matched flagships</th><td>90.5</td><td>91.2</td><td>95.7</td><td>91.2</td></tr></tfoot></table></div>
+<p class="meta">★ marks the seven flagships. The five matched flagships support a comparison across all four methods. For native function calling, the DeepInfra API lacked tool support for Hermes (†) and tool use was unreliable for DeepSeek (‡). We omit native means that include those two models. Llama 3.1 8B has four scored native runs (§).</p>
+<details><summary>How do the four methods differ?</summary>
+<p><strong>Standard.</strong> Given the menu and both utterances, the model returns the final order.</p>
+<p><strong>Two-step.</strong> The model generates the initial order on the first turn and applies the amendment on the second.</p>
+<p><strong>Simulated FC.</strong> We supply the recorded initial order for amended examples. The model returns a JSON edit using the same prompt-defined operations across providers.</p>
+<p><strong>Native FC.</strong> We supply the same initial order. The model uses the provider’s tool interface to specify the edit. The same executor applies it.</p></details>
+</div>
+<div id="broad">
+<div class="scroll" tabindex="0" role="region" aria-label="Broad · 711 examples · standard prompting (%)"><table><caption>Broad · 711 examples · standard prompting (%)</caption><thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Pass@5</th><th scope="col">Pass⁵</th><th scope="col">Temp. 0</th><th scope="col">Δ (pp)</th></tr></thead><tbody><tr><th scope="row">hermes-3-llama-3.1-405b <span aria-label="flagship">★</span></th><td>98.2</td><td>99.2</td><td>96.3</td><td>98.2</td><td>+0.0</td></tr><tr><th scope="row">gpt-5-mini</th><td>98.2</td><td>99.2</td><td>96.5</td><td>—</td><td>—</td></tr><tr><th scope="row">claude-sonnet-4-5 <span aria-label="flagship">★</span></th><td>98.1</td><td>98.2</td><td>97.9</td><td>97.8</td><td>-0.3</td></tr><tr><th scope="row">gpt-5 <span aria-label="flagship">★</span></th><td>98.1</td><td>98.6</td><td>97.2</td><td>—</td><td>—</td></tr><tr><th scope="row">llama-3.3-70b-instruct-turbo</th><td>98.0</td><td>98.6</td><td>96.6</td><td>97.0</td><td>-1.0</td></tr><tr><th scope="row">minimax-m2.5</th><td>98.0</td><td>99.4</td><td>95.4</td><td>97.7</td><td>-0.3</td></tr><tr><th scope="row">deepseek-v3.1-terminus</th><td>98.0</td><td>98.9</td><td>96.5</td><td>96.8</td><td>-1.1</td></tr><tr><th scope="row">gpt-4o <span aria-label="flagship">★</span></th><td>97.9</td><td>98.7</td><td>96.3</td><td>97.5</td><td>-0.3</td></tr><tr><th scope="row">deepseek-v3.2 <span aria-label="flagship">★</span></th><td>97.7</td><td>99.7</td><td>92.5</td><td>98.6</td><td>+0.9</td></tr><tr><th scope="row">llama-3.1-70b-instruct</th><td>97.3</td><td>99.0</td><td>94.1</td><td>97.9</td><td>+0.7</td></tr><tr><th scope="row">gemini-2.5-pro <span aria-label="flagship">★</span></th><td>97.2</td><td>98.7</td><td>95.6</td><td>95.6</td><td>-1.6</td></tr><tr><th scope="row">minimax-m2.1</th><td>97.2</td><td>99.3</td><td>93.8</td><td>96.7</td><td>-0.5</td></tr><tr><th scope="row">claude-opus-4-6 <span aria-label="flagship">★</span></th><td>97.1</td><td>97.2</td><td>97.0</td><td>96.5</td><td>-0.6</td></tr><tr><th scope="row">gpt-4.1</th><td>97.1</td><td>97.8</td><td>96.1</td><td>96.5</td><td>-0.5</td></tr><tr><th scope="row">claude-opus-4-5</th><td>97.0</td><td>97.2</td><td>96.8</td><td>96.1</td><td>-0.9</td></tr><tr><th scope="row">claude-haiku-4-5</th><td>97.0</td><td>97.3</td><td>96.6</td><td>96.3</td><td>-0.7</td></tr><tr><th scope="row">llama-3.1-70b-instruct-turbo</th><td>96.8</td><td>98.9</td><td>92.8</td><td>97.7</td><td>+0.8</td></tr><tr><th scope="row">gemini-2.5-flash</th><td>96.5</td><td>98.0</td><td>95.4</td><td>96.1</td><td>-0.4</td></tr><tr><th scope="row">gpt-4.1-mini</th><td>96.3</td><td>97.8</td><td>94.9</td><td>95.4</td><td>-0.9</td></tr><tr><th scope="row">gpt-5-nano</th><td>96.1</td><td>97.6</td><td>92.4</td><td>—</td><td>—</td></tr><tr><th scope="row">gpt-4o-mini</th><td>95.1</td><td>96.6</td><td>92.5</td><td>94.7</td><td>-0.4</td></tr><tr><th scope="row">gpt-4.1-nano</th><td>89.7</td><td>93.7</td><td>83.3</td><td>90.9</td><td>+1.1</td></tr><tr><th scope="row">gemini-2.5-flash-lite</th><td>89.6</td><td>92.0</td><td>87.2</td><td>89.1</td><td>-0.6</td></tr></tbody><tfoot><tr><th scope="row">All 23 models</th><td>96.6</td><td>97.9</td><td>94.5</td><td>—</td><td>—</td></tr><tr><th scope="row">7 flagships</th><td>97.7</td><td>98.6</td><td>96.1</td><td>—</td><td>—</td></tr></tfoot></table></div>
+<p class="meta">★ marks the seven flagships. Temp. 0 shows a single run where available. Δ is the difference from mean default-temperature accuracy in percentage points. The GPT-5 family did not support temperature 0.</p>
+</div>
+<p class="meta">Accuracy is the mean over runs. Pass@k measures success at least once and Passᵏ measures success on every scored attempt. We use five runs per example unless marked. Coverage varies where responses are missing or API calls failed.</p>
+<p><a href="model-results.csv" download>Model results (CSV)</a> · <a href="food-orders-leaderboard.zip" download>Flagship analyses (ZIP)</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1380.pdf#page=26">Tables 14 and 15</a> · <a href="https://zenodo.org/records/25101657">Predictions</a></p>
+<p class="meta">The synthetic English examples use a small fixed menu and at most one amendment per order. These results characterize specific inference patterns in this setting. They do not estimate performance in real-world deployments.</p>
+</section>
+<section id="evaluate">
+<h2>Evaluate your model</h2>
+<p>Give the model the menu and the customer’s utterances. The scorer checks the entire final order. A model that gets the drink right but loses its size gets the order wrong.</p>
+<p>Start with the <a href="standard.txt">standard prompt</a>, which includes the menu. You can also use <a href="simulated_fc.txt">simulated function calling</a> or write your own prompt with the <a href="menu.json">menu in JSON</a>.</p>
+<div class="links"><a href="amendmentbench-food-orders.zip" download>Targeted data &amp; evaluation code ↓</a><a href="food-orders-prompts.zip" download>All five prompts &amp; menu ↓</a></div>
+<details><summary>How to run the targeted evaluation</summary>
+<p>Unzip the code, open the project directory and use Python 3.11. Export the 720 eligible targeted examples with standard prompting.</p>
+<pre>python -m pip install -r requirements-offline.txt
+python -m amendmentbench export --output results/my-inputs</pre>
+<p>Send each record’s <code>messages</code> from <code>results/my-inputs/messages.jsonl</code> to your model in a separate conversation. Save one final order per ID as described in <code>docs/EVALUATION.md</code> in the download. To score the predictions, run</p>
+<pre>python -m amendmentbench score --predictions predictions.jsonl --output results/my-report</pre>
+<p>Open <code>results/my-report/report.md</code> for accuracy and diagnostic results. Export and scoring run offline. You choose how to run inference.</p>
+</details>
+</section>
+<section id="cite">
+<h2>Cite the paper</h2>
+<p>Simon Benigeri and Larry Birnbaum. 2026. <a href="https://aclanthology.org/2026.findings-emnlp.1380/">Characterizing and assessing robust conversational interaction: Amendments in order specification</a>. <em>Findings of EMNLP 2026</em>, pages 29321–29360.</p>
+<details><summary>BibTeX</summary>
+<pre id="bib">@inproceedings{benigeri-birnbaum-2026-characterizing,
+    title = "Characterizing and assessing robust conversational interaction: Amendments in order specification",
+    author = "Benigeri, Simon  and
+      Birnbaum, Larry",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.1380/",
+    doi = "10.18653/2026.findings-emnlp.1380",
+    pages = "29321--29360",
+    ISBN = "979-8-89176-462-0"
+}</pre>
+<button id="copy" type="button" hidden>Copy BibTeX</button> <span id="feedback" role="status"></span>
+</details>
+</section>
+</main>
+<footer><a href="https://github.com/simon-benigeri/food-order-amendments">GitHub repository</a> · <a href="LICENSE-MIT" download>MIT code license</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data license</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const original=el('utterance').textContent;
+function example(explicit){
+  el('utterance').textContent=explicit?'“Replace my Coca-Cola with a large Sprite.”':original;
+  el('infer').hidden=explicit;
+  el('stated').hidden=!explicit;
+  el('implicit').setAttribute('aria-pressed',String(!explicit));
+  el('explicit').setAttribute('aria-pressed',String(explicit));
+}
+el('explicit').onclick=()=>example(true);
+el('implicit').onclick=()=>example(false);
+el('switch').hidden=false;
+function showTable(){
+  const broad=el('dataset').value==='broad';
+  el('broad').hidden=!broad;
+  el('target').hidden=el('metric-label').hidden=broad;
+  document.querySelectorAll('#target .scroll').forEach((node,i)=>node.hidden=i!==el('metric').selectedIndex);
+}
+el('dataset').onchange=el('metric').onchange=showTable;
+showTable();
+el('controls').hidden=false;
+const copy=document.getElementById('copy');
+copy.hidden=false;
+copy.addEventListener('click',async()=>{
+  const bib=document.getElementById('bib'), feedback=document.getElementById('feedback');
+  try{
+    await navigator.clipboard.writeText(bib.textContent);
+    feedback.textContent='Copied';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(bib);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent='BibTeX selected. Use your device’s copy command.';
+  }
+});
+</script>
+</body>
+</html>
