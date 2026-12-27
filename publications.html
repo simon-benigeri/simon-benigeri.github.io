@@ -106,6 +106,48 @@
             color: #34495e;
         }
 
+        #content article + article {
+            border-top: 1px solid #eee;
+            padding-top: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        #content h3 {
+            font-size: 1.1rem;
+            line-height: 1.45;
+            text-wrap: balance;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        #content article p {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        #content .resources {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            margin: 0.75rem 0 1rem;
+            font-size: 1rem;
+        }
+
+        .resources .benchmark {
+            border: 1px solid rgba(0, 0, 128, 0.3);
+            border-radius: 4px;
+            padding: 0.4rem 0.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .resources .benchmark:hover,
+        .resources .benchmark:focus-visible {
+            background: #f5f7fc;
+            border-color: #000080;
+        }
+
         @media (max-width: 768px) {
             body {
                 padding: 1.5rem;
@@ -114,6 +156,22 @@
             nav ul {
                 flex-wrap: wrap;
                 gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, auto);
+                gap: 0.5rem 1rem;
+            }
+
+            nav a {
+                font-size: 1rem;
+            }
+
+            .resources .benchmark {
+                flex-basis: 100%;
             }
         }
     </style>
@@ -135,29 +193,45 @@
 
         <h2>2026</h2>
 
-        <p><strong><a href="research/conversational-robustness.html">Characterizing and assessing robust conversational interaction: Amendments in order specification</a></strong><br>
-        Simon Benigeri, Larry Birnbaum<br>
-        <em>EMNLP 2026 Findings</em> · <a href="https://aclanthology.org/2026.findings-emnlp.1380/">ACL Anthology</a> · <a href="amendmentbench/index.html">AmendmentBench: Food Orders</a></p>
+        <article>
+            <h3><a href="research/conversational-robustness.html">Characterizing and assessing robust conversational interaction: Amendments in order specification</a></h3>
+            <p><strong>Simon Benigeri</strong>, Larry Birnbaum</p>
+            <p><em>EMNLP 2026 Findings</em></p>
+            <p class="resources">
+                <a class="benchmark" href="amendmentbench/index.html">AmendmentBench: Food Orders →</a>
+                <a href="https://aclanthology.org/2026.findings-emnlp.1380.pdf">PDF</a>
+                <a href="https://aclanthology.org/2026.findings-emnlp.1380/">ACL Anthology</a>
+                <a href="https://github.com/simon-benigeri/food-order-amendments">Code and data</a>
+            </p>
+        </article>
 
         <h2>2025</h2>
 
-        <p><strong><a href="https://www.jacc.org/doi/10.1016/j.jacadv.2025.101901">Evaluating the performance and potential bias of predictive models for the detection of transthyretin cardiac amyloidosis</a></strong><br>
-        Jonathan Hourmozdi, Nicholas Easton, <strong>Simon Benigeri</strong>, James D Thomas, Akhil Narang, David Ouyang, Grant Duffy, Ross Upton, Will Hawkes, Ashley Akerman, Ike Okwuosa, Adrienne Kline, Abel N Kho, Yuan Luo, Sanjiv J Shah, Faraz S Ahmad<br>
-        <em>JACC: Advances 4 (8), 2025</em></p>
+        <article id="cardiology">
+            <h3><a href="https://www.jacc.org/doi/10.1016/j.jacadv.2025.101901">Evaluating the performance and potential bias of predictive models for the detection of transthyretin cardiac amyloidosis</a></h3>
+            <p>Jonathan Hourmozdi, Nicholas Easton, <strong>Simon Benigeri</strong>, James D Thomas, Akhil Narang, David Ouyang, Grant Duffy, Ross Upton, Will Hawkes, Ashley Akerman, Ike Okwuosa, Adrienne Kline, Abel N Kho, Yuan Luo, Sanjiv J Shah, Faraz S Ahmad</p>
+            <p><em>JACC: Advances 4 (8), 2025</em></p>
+        </article>
 
-        <p><strong><a href="https://pubmed.ncbi.nlm.nih.gov/39453355/">Automated identification of heart failure with reduced ejection fraction using deep learning-based natural language processing</a></strong><br>
-        Arash A Nargesi, Philip Adejumo, Lovedeep Singh Dhingra, Benjamin Rosand, Astrid Hengartner, Andreas Coppi, <strong>Simon Benigeri</strong>, Sounok Sen, Tariq Ahmad, Girish N Nadkarni, Zhenqiu Lin, Faraz S Ahmad, Harlan M Krumholz, Rohan Khera<br>
-        <em>JACC Heart Failure 13 (1), 75-87, 2025</em></p>
+        <article>
+            <h3><a href="https://pubmed.ncbi.nlm.nih.gov/39453355/">Automated identification of heart failure with reduced ejection fraction using deep learning-based natural language processing</a></h3>
+            <p>Arash A Nargesi, Philip Adejumo, Lovedeep Singh Dhingra, Benjamin Rosand, Astrid Hengartner, Andreas Coppi, <strong>Simon Benigeri</strong>, Sounok Sen, Tariq Ahmad, Girish N Nadkarni, Zhenqiu Lin, Faraz S Ahmad, Harlan M Krumholz, Rohan Khera</p>
+            <p><em>JACC Heart Failure 13 (1), 75-87, 2025</em></p>
+        </article>
 
-        <p><strong><a href="https://aclanthology.org/2025.coling-main.561/">A Flash in the Pan: Better Prompting Strategies to Deploy Out-of-the-Box LLMs as Conversational Recommendation Systems</a></strong><br>
-        Gustavo Adolpho Lucas de Carvalho, <strong>Simon Benigeri</strong>, Jennifer Healey, Victor Bursztyn, David Demeter, Lawrence A Birnbaum<br>
-        <em>ACL: Proceedings of the 31st International Conference on Computational Linguistics, 2025</em></p>
+        <article>
+            <h3><a href="https://aclanthology.org/2025.coling-main.561/">A Flash in the Pan: Better Prompting Strategies to Deploy Out-of-the-Box LLMs as Conversational Recommendation Systems</a></h3>
+            <p>Gustavo Adolpho Lucas de Carvalho, <strong>Simon Benigeri</strong>, Jennifer Healey, Victor Bursztyn, David Demeter, Lawrence A Birnbaum</p>
+            <p><em>ACL: Proceedings of the 31st International Conference on Computational Linguistics, 2025</em></p>
+        </article>
 
         <h2>2023</h2>
 
-        <p><strong><a href="https://aclanthology.org/2023.gem-1.20/">Multi-domain Summarization from Leaderboards to Practice: Re-examining Automatic and Human Evaluation</a></strong><br>
-        David Demeter, Oshin Agarwal, <strong>Simon Benigeri</strong>, Marko Sterbentz, Neil Molino, John M Conroy, Ani Nenkova<br>
-        <em>ACL: Proceedings of the Third Workshop on Natural Language Generation, Evaluation, 2023</em></p>
+        <article>
+            <h3><a href="https://aclanthology.org/2023.gem-1.20/">Multi-domain Summarization from Leaderboards to Practice: Re-examining Automatic and Human Evaluation</a></h3>
+            <p>David Demeter, Oshin Agarwal, <strong>Simon Benigeri</strong>, Marko Sterbentz, Neil Molino, John M Conroy, Ani Nenkova</p>
+            <p><em>ACL: Proceedings of the Third Workshop on Natural Language Generation, Evaluation, 2023</em></p>
+        </article>
     </div>
 </body>
 </html>

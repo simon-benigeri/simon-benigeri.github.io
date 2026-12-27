@@ -123,6 +123,40 @@
             border-bottom-color: #000066;
         }
 
+        #content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1.25rem 0 0.35rem;
+            color: #1a1a1a;
+        }
+
+        #content .topics li {
+            margin-bottom: 0.7rem;
+        }
+
+        #content .resources {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            margin: 0.75rem 0 1rem;
+            font-size: 1rem;
+        }
+
+        .resources .benchmark {
+            border: 1px solid rgba(0, 0, 128, 0.3);
+            border-radius: 4px;
+            padding: 0.4rem 0.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .resources .benchmark:hover,
+        .resources .benchmark:focus-visible {
+            background: #f5f7fc;
+            border-color: #000080;
+        }
+
         @media (max-width: 768px) {
             body {
                 padding: 1.5rem;
@@ -131,6 +165,27 @@
             nav ul {
                 flex-wrap: wrap;
                 gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #content h2 {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, auto);
+                gap: 0.5rem 1rem;
+            }
+
+            nav a {
+                font-size: 1rem;
+            }
+
+            .resources .benchmark {
+                flex-basis: 100%;
             }
         }
     </style>
@@ -152,9 +207,17 @@
 
         <h2>Natural Language Processing &amp; Conversational AI</h2>
 
-        <p>My research focuses on building practical task-oriented dialogue systems. Working with Professor Larry Birnbaum, I aim to improve the reliability and effectiveness of conversational AI by enhancing the semantic capabilities of LLMs and their ability to handle natural and goal-driven conversations.</p>
+        <p>I work with Professor Larry Birnbaum on building practical task-oriented dialogue systems. We study how to make large language models more reliable in natural, goal-driven conversations.</p>
 
-        <p>Key methods include:</p>
+        <h3>Recent work · Findings of EMNLP 2026</h3>
+        <p class="resources">
+            <a class="benchmark" href="amendmentbench/index.html">AmendmentBench: Food Orders →</a>
+            <a href="research/conversational-robustness.html">Paper</a>
+            <a href="https://github.com/simon-benigeri/food-order-amendments">Code and data</a>
+        </p>
+        <p>We chose to focus on user-initiated amendments to fast-food orders. If a customer orders a large Coca-Cola and then says “Wait, I’ll have a Sprite instead,” the model must infer which item to replace and what size the Sprite should be. Even flagship models sometimes miss these inferences.</p>
+
+        <h3>Methods</h3>
         <ul>
             <li>Commonsense reasoning and pragmatics</li>
             <li>Synthetic data generation for fine-tuning</li>
@@ -162,37 +225,26 @@
             <li>Hybrid architectures that communicate task and domain constraints to an LLM</li>
         </ul>
 
-        <p><strong>Recent work:</strong> <a href="research/conversational-robustness.html">Characterizing and assessing robust conversational interaction: Amendments in order specification</a> (EMNLP 2026 Findings) — We assess the robustness of LLMs on a simple task—fast-food order specification—in the face of user-initiated amendments, revealing failure modes even in flagship models.</p>
+        <h2>Samsung Research America</h2>
+        <p><em>Research Intern · Summer 2025</em><br>
+        AI Center, Language &amp; Personal Intelligence Team</p>
 
-        <p>Explore <a href="amendmentbench/index.html">AmendmentBench: Food Orders</a> to compare prompting methods and evaluate your own model.</p>
-
-        <h2>Samsung Research America, AI Center, Language &amp; Personal Intelligence Team — Summer 2025 Research Intern</h2>
-
-        <p><em>Focus: On-device AI &amp; small language models (&lt;3B parameters)</em></p>
+        <p>I developed a method to improve reasoning in small language models (under 3 billion parameters) for use on resource-constrained devices.</p>
         <ul>
-            <li>Developed novel methods to enhance the reasoning capabilities of small LLMs, enabling deployment on resource-constrained devices.</li>
-            <li>Built and optimized synthetic data generation pipelines to produce fine-tuning datasets.</li>
-            <li>Decomposed chain-of-thought (CoT) data into atomic reasoning steps and modeled their interdependencies to improve the quality of reasoning data.</li>
+            <li>I built and optimized pipelines to generate synthetic data for fine-tuning.</li>
+            <li>To improve the quality of the training data, I broke chains of thought into individual reasoning steps and modeled how the steps depend on one another.</li>
         </ul>
 
         <h2>AI for Cardiology</h2>
-
-        <p>At the <strong>Northwestern Medicine Center for Artificial Intelligence at the Bluhm Cardiovascular Institute (BCVI)</strong>, we focus on leveraging artificial intelligence to advance cardiology, with a particular emphasis on heart failure. Our research aims to enhance patient care through the following areas:</p>
-
-        <ul>
-            <li><strong>Natural Language Processing (NLP) for Clinical Text:</strong> Adapting NLP for use in the clinical domain, including information extraction, classification, streamlining clinical trials, and managing guideline-based medication therapies.</li>
-            <li><strong>Risk Prediction Models for Heart Failure:</strong> Developing and validating predictive models to identify heart failure subtypes and associated risks.</li>
-            <li><strong>AI-Driven Echocardiogram Analysis:</strong> Automating echocardiogram analysis with AI, including piloting Ultromics EchoGo Core at BCVI to streamline measurements and support accurate cardiovascular diagnosis.</li>
+        <p>At the Northwestern Medicine Center for Artificial Intelligence at the Bluhm Cardiovascular Institute (BCVI), our work focuses on heart failure and other cardiovascular conditions.</p>
+        <ul class="topics">
+            <li><strong>Clinical NLP.</strong> We extract and classify information from biopsy reports, imaging reports and longitudinal records to build structured datasets. We also study how NLP can streamline clinical trials and help manage guideline-based medication therapies.</li>
+            <li><strong>Heart failure.</strong> We use language models to identify heart failure subtypes, develop models to predict associated risks and validate our models on external datasets.</li>
+            <li><strong>Cardiac amyloidosis.</strong> We study how to diagnose cardiac amyloidosis from medical images and predict risk from clinical text and structured longitudinal data.</li>
+            <li><strong>Echocardiography.</strong> Our work on automated echocardiogram analysis includes a pilot of Ultromics EchoGo Core at BCVI to streamline measurements and support diagnosis.</li>
+            <li><strong>Patient privacy.</strong> We develop tools to de-identify DICOM images and clinical notes.</li>
         </ul>
-
-        <p><strong>Example Projects:</strong></p>
-        <ul>
-            <li>Predicting heart failure subtypes using large language models (LLMs) and validating these models with external datasets.</li>
-            <li>Utilizing NLP to build structured datasets from diverse clinical text sources, including biopsy reports, imaging reports, and longitudinal data.</li>
-            <li>Diagnosing cardiac amyloidosis from medical imaging data using AI.</li>
-            <li>Predicting the risk of cardiac amyloidosis from both text and structured longitudinal data.</li>
-            <li>Developing de-identification tools for patient data, including anonymizing DICOM images and text from clinical notes.</li>
-        </ul>
+        <p><a href="publications.html#cardiology">Related publications →</a></p>
     </div>
 </body>
 </html>
